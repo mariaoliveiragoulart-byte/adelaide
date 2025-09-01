@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O Mundo de Adelaide</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap');
+        
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #ffebf3;
+            font-family: 'Comic Neue', cursive;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #5a3d5c;
+        }
+        
+        .story-container {
+            max-width: 500px;
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            padding: 30px;
+            text-align: center;
+            animation: fadeIn 1.5s ease-out;
+        }
+        
+        h1 {
+            color: #e6739f;
+            margin-bottom: 20px;
+            font-size: 2.2rem;
+        }
+        
+        p {
+            line-height: 1.6;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+        
+        .adelaide-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 20px;
+            border: 5px solid #f8c8dc;
+        }
+        
+        .start-btn {
+            display: inline-block;
+            background-color: #e6739f;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: inherit;
+            box-shadow: 0 4px 8px rgba(230, 115, 159, 0.3);
+            text-decoration: none;
+        }
+        
+        .start-btn:hover {
+            background-color: #d85b8d;
+            transform: translateY(-3px);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="story-container">
+        <img src="https://placehold.co/300x300/pink/white?text=Adelaide" alt="Adelaide, um Tamagotchi rosa fofo com olhos grandes e expressão doce" class="adelaide-img">
+        <h1>Bem-vindo ao Mundo da Adelaide</h1>
+        <p>Adelaide é um Tamagotchi especial. Enquanto outros brincam sem parar, ela prefere observar as borboletas, sentir o cheiro das flores e ouvir histórias ao entardecer.</p>
+        <p>Sua jornada começa agora. Cuide dela com amor e paciência, pois Adelaide sente cada gesto seu muito profundamente...</p>
+        
+        <!-- Botão que leva para game.html -->
+        <a href="game.html" class="start-btn">Começar Aventura</a>
+    </div>
+</body>
+</html>

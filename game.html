@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adelaide - Início</title>
+<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(135deg, #ffe3f0, #ffd1e5);
+        font-family: 'Comic Neue', cursive;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+    }
+    .game-container {
+        background-color: #fff;
+        padding: 25px 30px;
+        border-radius: 25px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        text-align: center;
+        max-width: 500px;
+        width: 90%;
+    }
+    h1 {
+        color: #e6739f;
+        margin-bottom: 15px;
+        font-size: 2rem;
+    }
+    pre#ascii-art {
+        background: #f8c8dc;
+        padding: 15px;
+        border-radius: 15px;
+        font-size: 18px;
+        margin-bottom: 20px;
+        white-space: pre;
+    }
+    .status-bar {
+        text-align: left;
+        margin-bottom: 20px;
+    }
+    .status-bar b {
+        display: block;
+        margin-top: 10px;
+    }
+    .bar-container {
+        width: 100%;
+        background-color: #eee;
+        border-radius: 10px;
+        overflow: hidden;
+        height: 15px;
+        margin-top: 5px;
+    }
+    .bar-fill {
+        height: 100%;
+        border-radius: 10px;
+        transition: width 0.3s;
+    }
+    .buttons {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+    button {
+        background-color: #e6739f;
+        color: white;
+        border: none;
+        border-radius: 50px;
+        padding: 12px 20px;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.3s;
+        box-shadow: 0 4px 8px rgba(230, 115, 159, 0.3);
+        flex: 1 1 45%;
+    }
+    button:hover {
+        background-color: #d85b8d;
+        transform: translateY(-3px);
+    }
+    .submenu {
+        display: none;
+        margin-top: 10px;
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+        display: flex;
+    }
+    .submenu button {
+        flex: 1 1 30%;
+        font-size: 0.9rem;
+        padding: 8px;
+    }
+</style>
+</head>
+<body>
+
+<div class="game-container">
+    <h1>🌸 Adelaide 🌸</h1>
+    <pre id="ascii-art"></pre>
+
+    <div class="status-bar">
+        <b>Fome:</b>
+        <div class="bar-container"><div id="hunger-bar" class="bar-fill" style="background:#ff6b6b;width:50%"></div></div>
+
+        <b>Felicidade:</b>
+        <div class="bar-container"><div id="happiness-bar" class="bar-fill" style="background:#6bc1ff;width:50%"></div></div>
+
+        <b>Energia:</b>
+        <div class="bar-container"><div id="energy-bar" class="bar-fill" style="background:#6bff95;width:50%"></div></div>
+    </div>
+
+    <div class="buttons">
+        <button onclick="toggleMenu('food-menu')">🍎 Alimentar</button>
+        <button onclick="pet.pet()">💖 Carinho</button>
+        <button onclick="pet.walk()">🚶 Passear</button>
+        <button onclick="toggleMenu('clothes-menu')">👗 Trocar Roupa</button>
+    </div>
+
+    <!-- Menus escondidos -->
+    <div id="food-menu" class="submenu">
+        <button onclick="pet.feed('maca')">Maçã</button>
+        <button onclick="pet.feed('bolo')">Bolo</button>
+        <button onclick="pet.feed('brocolis')">Brócolis</button>
+    </div>
+
+    <div id="clothes-menu" class="submenu">
+        <button onclick="pet.changeClothes('default')">Default</button>
+        <button onclick="pet.changeClothes('fantasia')">Fantasia</button>
+        <button onclick="pet.changeClothes('chapeu')">Chapéu</button>
+        <button onclick="pet.changeClothes('oculos')">Óculos</button>
+    </div>
+</div>
+
+<script>
+class Tamagotchi {
+    constructor(name){
+        this.name = name;
+        this.hunger = 50;
+        this.happiness = 50;
+        this.energy = 50;
+        this.clothes = "default";
+        this.isAlive = true;
+        this.startLifeCycle();
+    }
+
+    startLifeCycle(){
+        this.interval=setInterval(()=>{
+            this.hunger=Math.min(100,this.hunger+5);
+            this.happiness=Math.max(0,this.happiness-5);
+            this.energy=Math.max(0,this.energy-2);
+            this.checkStatus();
+            this.updateDisplay();
+        },10000);
+    }
+
+    checkStatus(){
+        if(this.hunger>=100||this.happiness<=0){
+            this.isAlive=false;
+            clearInterval(this.interval);
+            alert(`💔 ${this.name} morreu! 💔`);
+        }
+    }
+
+    feed(type){
+        if(!this.isAlive) return;
+        if(type==="maca"){ this.hunger=Math.max(0,this.hunger-15); this.happiness+=5; }
+        else if(type==="bolo"){ this.hunger=Math.max(0,this.hunger-30); this.happiness+=15; this.energy-=5; }
+        else if(type==="brocolis"){ this.hunger=Math.max(0,this.hunger-10); this.energy+=10; if(this.hunger>50) this.happiness+=5; else this.happiness-=5;}
+        this.happiness=Math.min(100,this.happiness);
+        this.energy=Math.min(100,Math.max(0,this.energy));
+        this.updateDisplay();
+    }
+
+    pet(){ if(!this.isAlive) return; this.happiness=Math.min(100,this.happiness+10); this.updateDisplay(); }
+    walk(){ if(!this.isAlive) return; if(this.energy<10){ alert(`${this.name} está muito cansada!`); return; } this.energy=Math.max(0,this.energy-10); this.happiness=Math.min(100,this.happiness+10); this.updateDisplay(); }
+    changeClothes(outfit){ if(!this.isAlive) return; this.clothes=outfit; this.happiness=Math.min(100,this.happiness+5); this.updateDisplay(); }
+
+    getFace(){
+        if(!this.isAlive) return "(╥﹏╥)";
+
+        // combinações de fome, felicidade e energia
+        if(this.hunger<30 && this.happiness>70 && this.energy>70) return "(≧▽≦)";
+        if(this.hunger<50 && this.happiness>60 && this.energy>50) return "(✿^‿^)";
+        if(this.hunger<70 && this.happiness>50 && this.energy>40) return "(◕ᴗ◕✿)";
+        if(this.hunger<80 && this.happiness>40 && this.energy>30) return "( . ❛ ᴗ ❛ . )";
+        if(this.hunger<90 && this.happiness>30 && this.energy>20) return "( ⁠╹▽╹ ⁠)";
+        if(this.hunger<100 && this.happiness>20 && this.energy>10) return "( ⁠ꈍᴗꈍ )";
+        if(this.hunger>=70 && this.happiness<20) return "(人 ⁠•͈ᴗ•͈⁠)";
+        if(this.hunger>=80 && this.energy<20) return "<(￣︶￣)>";
+        if(this.hunger>=90 && this.happiness<10) return "╮( . ❛ ᴗ ❛ . )╭";
+        if(this.hunger>=95 || this.happiness<5) return "( ⁠◜‿◝ ⁠)♡";
+        return "(⁠. ⁠❛ ⁠ᴗ ⁠❛.⁠)";
+    }
+
+    displayAsciiArt(){
+        let face=this.getFace();
+        if(this.clothes==="fantasia") return `   /\\___/\\\n  ${face}\n ==(   ^   )==\n   (  \`-\`  )\n  /         \\\n /           \\`;
+        else if(this.clothes==="chapeu") return `    ____\n   /____\\\n  /\\___/\\\n ${face}\n==(   ^   )==\n  (  \`-\`  )\n /         \\\n/           \\`;
+        else if(this.clothes==="oculos") return `  /\\___/\\\n ${face}\n==(   ^   )==\n  (  \`-\`  )\n /         \\\n/           \\`;
+        else return `  /\\___/\\\n ${face}\n==(   ^   )==\n  (  \`-\`  )\n /         \\\n/           \\`;
+    }
+
+    updateDisplay(){
+        document.getElementById("ascii-art").textContent=this.displayAsciiArt();
+        document.getElementById("hunger-bar").style.width=this.hunger+"%";
+        document.getElementById("happiness-bar").style.width=this.happiness+"%";
+        document.getElementById("energy-bar").style.width=this.energy+"%";
+    }
+}
+
+const pet=new Tamagotchi("Adelaide");
+
+function toggleMenu(menuId){
+    const menu=document.getElementById(menuId);
+    menu.style.display=(menu.style.display==="flex")?"none":"flex";
+}
+</script>
+
+</body>
+</html>
